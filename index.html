@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festivali i Këngës Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Festivali i Këngës në RTK</h1>
+            <p class="subtitle">Create and Manage Your Contestant</p>
+        </header>
+
+        <!-- Character Creation Screen -->
+        <div id="creation-screen" class="screen active">
+            <h2>Create Your Contestant</h2>
+            <form id="contestant-form">
+                <div class="form-group">
+                    <label for="name">Contestant Name:</label>
+                    <input type="text" id="name" required placeholder="Enter artist name">
+                </div>
+
+                <div class="form-group">
+                    <label for="song-title">Song Title:</label>
+                    <input type="text" id="song-title" required placeholder="Enter song title">
+                </div>
+
+                <div class="form-group">
+                    <label for="genre">Genre:</label>
+                    <select id="genre" required>
+                        <option value="">Select genre...</option>
+                        <option value="pop">Pop</option>
+                        <option value="folk">Folk</option>
+                        <option value="rock">Rock</option>
+                        <option value="ballad">Ballad</option>
+                        <option value="electronic">Electronic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Initial Skill Points (Distribute 20 points):</label>
+                    <div class="skill-group">
+                        <label for="vocals">Vocals: <span id="vocals-value">5</span></label>
+                        <input type="range" id="vocals" min="0" max="10" value="5" class="skill-slider">
+                    </div>
+                    <div class="skill-group">
+                        <label for="stage-presence">Stage Presence: <span id="stage-presence-value">5</span></label>
+                        <input type="range" id="stage-presence" min="0" max="10" value="5" class="skill-slider">
+                    </div>
+                    <div class="skill-group">
+                        <label for="choreography">Choreography: <span id="choreography-value">5</span></label>
+                        <input type="range" id="choreography" min="0" max="10" value="5" class="skill-slider">
+                    </div>
+                    <div class="skill-group">
+                        <label for="costume">Costume: <span id="costume-value">5</span></label>
+                        <input type="range" id="costume" min="0" max="10" value="5" class="skill-slider">
+                    </div>
+                    <p class="points-remaining">Points Remaining: <span id="points-remaining">0</span></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Start Competition</button>
+            </form>
+        </div>
+
+        <!-- Management Screen -->
+        <div id="management-screen" class="screen">
+            <div class="contestant-info">
+                <h2 id="contestant-name"></h2>
+                <p class="song-info">🎵 <span id="contestant-song"></span> (<span id="contestant-genre"></span>)</p>
+                <div class="stats">
+                    <div class="stat-bar">
+                        <label>Vocals</label>
+                        <div class="bar"><div class="bar-fill" id="bar-vocals"></div></div>
+                        <span id="stat-vocals"></span>
+                    </div>
+                    <div class="stat-bar">
+                        <label>Stage Presence</label>
+                        <div class="bar"><div class="bar-fill" id="bar-stage-presence"></div></div>
+                        <span id="stat-stage-presence"></span>
+                    </div>
+                    <div class="stat-bar">
+                        <label>Choreography</label>
+                        <div class="bar"><div class="bar-fill" id="bar-choreography"></div></div>
+                        <span id="stat-choreography"></span>
+                    </div>
+                    <div class="stat-bar">
+                        <label>Costume</label>
+                        <div class="bar"><div class="bar-fill" id="bar-costume"></div></div>
+                        <span id="stat-costume"></span>
+                    </div>
+                </div>
+                <div class="resources">
+                    <p>💰 Budget: <span id="budget">1000</span> €</p>
+                    <p>⭐ Popularity: <span id="popularity">50</span>%</p>
+                    <p>🎯 Round: <span id="round">Preparation</span></p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <h3>Training & Preparation</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-action" onclick="trainSkill('vocals', 200)">
+                        🎤 Vocal Training<br><small>Cost: 200€ | +1 Vocals</small>
+                    </button>
+                    <button class="btn btn-action" onclick="trainSkill('stage-presence', 200)">
+                        ✨ Stage Coaching<br><small>Cost: 200€ | +1 Stage Presence</small>
+                    </button>
+                    <button class="btn btn-action" onclick="trainSkill('choreography', 200)">
+                        💃 Dance Lessons<br><small>Cost: 200€ | +1 Choreography</small>
+                    </button>
+                    <button class="btn btn-action" onclick="trainSkill('costume', 150)">
+                        👗 Upgrade Costume<br><small>Cost: 150€ | +1 Costume</small>
+                    </button>
+                    <button class="btn btn-action" onclick="doPromotion()">
+                        📢 Promotion<br><small>Cost: 100€ | +5% Popularity</small>
+                    </button>
+                    <button class="btn btn-action" onclick="rest()">
+                        😴 Rest<br><small>Free | Restore Energy</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="competition">
+                <button class="btn btn-primary btn-large" onclick="startRound()">
+                    🎭 Start Performance Round
+                </button>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h3>Performance Results</h3>
+                <div id="results-content"></div>
+            </div>
+
+            <div id="log" class="log"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
